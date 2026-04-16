@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState, useCallback } from 'react';
-import { Home, PlusCircle, BookOpen, UserPlus } from 'lucide-react';
+import { Home, PlusCircle, BookOpen, UserPlus, Download } from 'lucide-react';
 import { Dashboard } from '@/components/Dashboard';
 import { QuickTransaction } from '@/components/QuickTransaction';
 import { CustomerLedger } from '@/components/CustomerLedger';
 import { CustomerManager } from '@/components/CustomerManager';
+import { DataExport } from '@/components/DataExport';
 
 export const Route = createFileRoute('/')({
   component: LendenApp,
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/')({
   }),
 });
 
-type Tab = 'dashboard' | 'transaction' | 'ledger' | 'add-customer';
+type Tab = 'dashboard' | 'transaction' | 'ledger' | 'add-customer' | 'export';
 
 function LendenApp() {
   const [tab, setTab] = useState<Tab>('dashboard');
@@ -33,6 +34,7 @@ function LendenApp() {
         {tab === 'transaction' && <QuickTransaction onComplete={() => { refresh(); setTab('dashboard'); }} />}
         {tab === 'ledger' && <CustomerLedger />}
         {tab === 'add-customer' && <CustomerManager onClose={() => { refresh(); setTab('ledger'); }} />}
+        {tab === 'export' && <DataExport onClose={() => { refresh(); setTab('dashboard'); }} />}
       </div>
 
       {/* Bottom Nav */}
@@ -42,12 +44,12 @@ function LendenApp() {
           <NavItem icon={<PlusCircle className="w-5 h-5" />} label="লেনদেন" active={tab === 'transaction'} onClick={() => setTab('transaction')} />
           <NavItem icon={<BookOpen className="w-5 h-5" />} label="খাতা" active={tab === 'ledger'} onClick={() => { refresh(); setTab('ledger'); }} />
           <NavItem icon={<UserPlus className="w-5 h-5" />} label="কাস্টমার" active={tab === 'add-customer'} onClick={() => setTab('add-customer')} />
+          <NavItem icon={<Download className="w-5 h-5" />} label="ব্যাকআপ" active={tab === 'export'} onClick={() => setTab('export')} />
         </div>
       </nav>
     </div>
   );
 }
-
 function NavItem({ icon, label, active, onClick }: { icon: React.ReactNode; label: string; active: boolean; onClick: () => void }) {
   return (
     <button
