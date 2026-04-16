@@ -96,9 +96,10 @@ function TrustDots({ score }: { score: number }) {
   );
 }
 
-function CustomerDetail({ customer, onBack, showNid, showBkash, onToggleNid, onToggleBkash }: {
+function CustomerDetail({ customer, onBack, showNid, showBkash, onToggleNid, onToggleBkash, onShowTrustScore }: {
   customer: Customer; onBack: () => void;
   showNid: boolean; showBkash: boolean; onToggleNid: () => void; onToggleBkash: () => void;
+  onShowTrustScore: () => void;
 }) {
   const txns = getTransactions(customer.id).sort((a, b) => b.createdAt - a.createdAt);
   const score = calculateTrustScore(customer.id);
@@ -124,10 +125,11 @@ function CustomerDetail({ customer, onBack, showNid, showBkash, onToggleNid, onT
             <p className="text-base font-bold text-card-foreground">{customer.name}</p>
             <p className="text-xs text-muted-foreground">{customer.phone}</p>
           </div>
-          <div className="text-right">
+          <button onClick={onShowTrustScore} className="text-right group">
             <p className="text-xs text-muted-foreground">বিশ্বাস স্কোর</p>
-            <p className="text-lg font-bold text-primary">{score}</p>
-          </div>
+            <p className="text-lg font-bold text-primary group-active:scale-95 transition-transform">{score}</p>
+            <p className="text-[9px] text-primary/70">বিস্তারিত →</p>
+          </button>
         </div>
 
         {/* Secure fields */}
