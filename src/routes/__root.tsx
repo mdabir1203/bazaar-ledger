@@ -32,11 +32,13 @@ export const Route = createRootRoute({
       { title: "লেনদেন — Lenden | Smart Hisab Khata" },
       { name: "description", content: "বাংলাদেশের ব্যবসায়ীদের জন্য স্মার্ট হিসাব খাতা" },
       { name: "author", content: "Lenden" },
-      { property: "og:title", content: "লেনদেন — Lenden" },
-      { property: "og:description", content: "Smart bookkeeping for Bangladeshi retailers" },
+      { property: "og:title", content: "লেনদেন — Lenden | Smart Hisab Khata" },
+      { property: "og:description", content: "বাংলাদেশের ব্যবসায়ীদের জন্য স্মার্ট হিসাব খাতা" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "লেনদেন — Lenden | Smart Hisab Khata" },
+      { name: "twitter:description", content: "বাংলাদেশের ব্যবসায়ীদের জন্য স্মার্ট হিসাব খাতা" },
     ],
     links: [
       {
