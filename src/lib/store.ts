@@ -121,9 +121,21 @@ export function getBadges() {
   return getStore().badges;
 }
 
-export function calculateTrustScore(customerId: string): number {
+export interface TrustScoreBreakdown {
+  total: number;
+  repaymentScore: number;
+  repaymentRatio: number;
+  speedScore: number;
+  avgDaysToRepay: number;
+  consistencyScore: number;
+  recentTxnCount: number;
+  totalBaki: number;
+  totalJoma: number;
+}
+
+export function calculateTrustScoreBreakdown(customerId: string): TrustScoreBreakdown {
   const txns = getTransactions(customerId);
-  if (txns.length === 0) return 50; // default neutral
+  if (txns.length === 0) return { total: 50, repaymentScore: 20, repaymentRatio: 0, speedScore: 20, avgDaysToRepay: 0, consistencyScore: 10, recentTxnCount: 0, totalBaki: 0, totalJoma: 0 };
 
   const bakis = txns.filter(t => t.type === 'baki');
   const jomas = txns.filter(t => t.type === 'joma');
@@ -131,27 +143,39 @@ export function calculateTrustScore(customerId: string): number {
   const totalBaki = bakis.reduce((s, t) => s + t.amount, 0);
   const totalJoma = jomas.reduce((s, t) => s + t.amount, 0);
 
-  // Factor 1: Repayment ratio (0-40 points)
   const repaymentRatio = totalBaki > 0 ? Math.min(totalJoma / totalBaki, 1) : 1;
   const repaymentScore = repaymentRatio * 40;
 
-  // Factor 2: Repayment speed — avg days between baki and subsequent joma (0-30 points)
-  let speedScore = 20; // default
+  let speedScore = 20;
+  let avgDaysToRepay = 0;
   if (bakis.length > 0 && jomas.length > 0) {
-    const avgGap = jomas.reduce((sum, j) => {
+    avgDaysToRepay = jomas.reduce((sum, j) => {
       const nearestBaki = bakis.filter(b => b.createdAt < j.createdAt).pop();
       if (!nearestBaki) return sum;
       return sum + (j.createdAt - nearestBaki.createdAt) / 86400000;
     }, 0) / jomas.length;
-    speedScore = Math.max(0, 30 - avgGap); // faster = higher score
+    speedScore = Math.max(0, 30 - avgDaysToRepay);
   }
 
-  // Factor 3: Consistency — transactions in last 30 days (0-30 points)
   const thirtyDaysAgo = Date.now() - 30 * 86400000;
-  const recentTxns = txns.filter(t => t.createdAt > thirtyDaysAgo).length;
-  const consistencyScore = Math.min(recentTxns / 10, 1) * 30;
+  const recentTxnCount = txns.filter(t => t.createdAt > thirtyDaysAgo).length;
+  const consistencyScore = Math.min(recentTxnCount / 10, 1) * 30;
 
-  return Math.round(Math.min(repaymentScore + speedScore + consistencyScore, 100));
+  return {
+    total: Math.round(Math.min(repaymentScore + speedScore + consistencyScore, 100)),
+    repaymentScore: Math.round(repaymentScore),
+    repaymentRatio: Math.round(repaymentRatio * 100),
+    speedScore: Math.round(speedScore),
+    avgDaysToRepay: Math.round(avgDaysToRepay * 10) / 10,
+    consistencyScore: Math.round(consistencyScore),
+    recentTxnCount,
+    totalBaki,
+    totalJoma,
+  };
+}
+
+export function calculateTrustScore(customerId: string): number {
+  return calculateTrustScoreBreakdown(customerId).total;
 }
 
 export function getTodayStats() {

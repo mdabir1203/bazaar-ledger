@@ -1,13 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquare, Shield, Eye, EyeOff, ChevronRight } from 'lucide-react';
+import { MessageSquare, Shield, Eye, EyeOff, ChevronRight, BarChart3 } from 'lucide-react';
 import { getCustomers, getTransactions, calculateTrustScore, formatTaka, decryptCustomerField, type Customer } from '@/lib/store';
+import { TrustScoreDetail } from '@/components/TrustScoreDetail';
 
 export function CustomerLedger() {
   const customers = getCustomers();
   const [selected, setSelected] = useState<Customer | null>(null);
+  const [showTrustScore, setShowTrustScore] = useState<Customer | null>(null);
   const [showNid, setShowNid] = useState(false);
   const [showBkash, setShowBkash] = useState(false);
+
+  if (showTrustScore) {
+    return <TrustScoreDetail customer={showTrustScore} onBack={() => setShowTrustScore(null)} />;
+  }
 
   if (selected) {
     return (
@@ -18,6 +24,7 @@ export function CustomerLedger() {
         showBkash={showBkash}
         onToggleNid={() => setShowNid(!showNid)}
         onToggleBkash={() => setShowBkash(!showBkash)}
+        onShowTrustScore={() => { setShowTrustScore(selected); setSelected(null); }}
       />
     );
   }
@@ -89,9 +96,10 @@ function TrustDots({ score }: { score: number }) {
   );
 }
 
-function CustomerDetail({ customer, onBack, showNid, showBkash, onToggleNid, onToggleBkash }: {
+function CustomerDetail({ customer, onBack, showNid, showBkash, onToggleNid, onToggleBkash, onShowTrustScore }: {
   customer: Customer; onBack: () => void;
   showNid: boolean; showBkash: boolean; onToggleNid: () => void; onToggleBkash: () => void;
+  onShowTrustScore: () => void;
 }) {
   const txns = getTransactions(customer.id).sort((a, b) => b.createdAt - a.createdAt);
   const score = calculateTrustScore(customer.id);
@@ -117,10 +125,11 @@ function CustomerDetail({ customer, onBack, showNid, showBkash, onToggleNid, onT
             <p className="text-base font-bold text-card-foreground">{customer.name}</p>
             <p className="text-xs text-muted-foreground">{customer.phone}</p>
           </div>
-          <div className="text-right">
+          <button onClick={onShowTrustScore} className="text-right group">
             <p className="text-xs text-muted-foreground">বিশ্বাস স্কোর</p>
-            <p className="text-lg font-bold text-primary">{score}</p>
-          </div>
+            <p className="text-lg font-bold text-primary group-active:scale-95 transition-transform">{score}</p>
+            <p className="text-[9px] text-primary/70">বিস্তারিত →</p>
+          </button>
         </div>
 
         {/* Secure fields */}
