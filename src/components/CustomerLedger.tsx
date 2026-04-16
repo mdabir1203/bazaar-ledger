@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquare, Shield, Eye, EyeOff, ChevronRight } from 'lucide-react';
+import { MessageSquare, Shield, Eye, EyeOff, ChevronRight, BarChart3 } from 'lucide-react';
 import { getCustomers, getTransactions, calculateTrustScore, formatTaka, decryptCustomerField, type Customer } from '@/lib/store';
+import { TrustScoreDetail } from '@/components/TrustScoreDetail';
 
 export function CustomerLedger() {
   const customers = getCustomers();
