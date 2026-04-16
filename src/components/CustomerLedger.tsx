@@ -7,8 +7,13 @@ import { TrustScoreDetail } from '@/components/TrustScoreDetail';
 export function CustomerLedger() {
   const customers = getCustomers();
   const [selected, setSelected] = useState<Customer | null>(null);
+  const [showTrustScore, setShowTrustScore] = useState<Customer | null>(null);
   const [showNid, setShowNid] = useState(false);
   const [showBkash, setShowBkash] = useState(false);
+
+  if (showTrustScore) {
+    return <TrustScoreDetail customer={showTrustScore} onBack={() => setShowTrustScore(null)} />;
+  }
 
   if (selected) {
     return (
@@ -19,6 +24,7 @@ export function CustomerLedger() {
         showBkash={showBkash}
         onToggleNid={() => setShowNid(!showNid)}
         onToggleBkash={() => setShowBkash(!showBkash)}
+        onShowTrustScore={() => { setShowTrustScore(selected); setSelected(null); }}
       />
     );
   }
