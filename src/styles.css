@@ -4,125 +4,729 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================
+   তানা (Tana) — Bangladesh Cultural Design System
+   ============================================
+   A retailer design language woven from Jamdani muslin, 
+   Nakshi Kantha embroidery, Bengal terracotta, Padma river waters, 
+   and Dhaka's rickshaw folk art.
+   ============================================ */
+
+/* Font Imports — Bangla First */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-  --color-baki: var(--baki);
-  --color-baki-foreground: var(--baki-foreground);
-  --color-joma: var(--joma);
-  --color-joma-foreground: var(--joma-foreground);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
+  /* Radius Scale — Artisan Precision */
+  --radius-micro: 2px;
+  --radius-sm: 4px;    /* Buttons, badges, inputs */
+  --radius-md: 6px;    /* Input containers, nav elements */
+  --radius-lg: 8px;    /* Cards, panels, dropdowns */
+  --radius-xl: 12px;   /* Product cards, featured heroes */
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-pill: 50px; /* Tag clouds, filter pills only */
+  
+  /* Spacing Scale — 8px base */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  
+  /* Typography — Bilingual by Default */
+  --font-display: 'Noto Serif Bengali', 'Lora', Georgia, serif;
+  --font-ui: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  
+  /* Legacy shadcn compatibility */
+  --radius: var(--radius-lg);
+  --font-sans: var(--font-ui);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
-
 :root {
-  --radius: 0.875rem;
-  --font-display: 'Noto Sans Bengali', system-ui, sans-serif;
-  --font-body: 'Noto Sans Bengali', system-ui, sans-serif;
+  /* ============================================
+     MUSLIN BACKGROUNDS — Warm, fabric-like
+     ============================================ */
+  --muslin: #FAF7F2;        /* Page background — warm white */
+  --muslin-warm: #F2E8D5;   /* Card surfaces, aged fabric */
+  --muslin-deep: #E8D9BF;   /* Pressed fabric, deeper surfaces */
   
-  /* Bangladesh Bazaar palette — Emerald & Amber */
-  --background: oklch(0.97 0.005 155);
-  --foreground: oklch(0.15 0.02 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 160);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 160);
-  --primary: oklch(0.55 0.17 160);
-  --primary-foreground: oklch(0.99 0.005 160);
-  --secondary: oklch(0.94 0.02 160);
-  --secondary-foreground: oklch(0.25 0.04 160);
-  --muted: oklch(0.94 0.01 160);
-  --muted-foreground: oklch(0.5 0.03 160);
-  --accent: oklch(0.8 0.15 85);
-  --accent-foreground: oklch(0.25 0.06 85);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.015 160);
-  --input: oklch(0.92 0.01 160);
-  --ring: oklch(0.55 0.17 160);
+  /* ============================================
+     INK COLORS — Never pure black
+     ============================================ */
+  --ink: #1A1040;           /* Primary headings, brand anchor */
+  --ink-mid: #2D2158;       /* Body text, labels */
+  --ink-soft: #5C5180;      /* Captions, placeholder, metadata */
   
-  /* Lenden-specific tokens */
-  --success: oklch(0.6 0.18 155);
-  --success-foreground: oklch(0.99 0 0);
-  --warning: oklch(0.78 0.16 75);
-  --warning-foreground: oklch(0.2 0.05 75);
-  --baki: oklch(0.55 0.22 25);
-  --baki-foreground: oklch(0.99 0 0);
-  --joma: oklch(0.55 0.17 160);
-  --joma-foreground: oklch(0.99 0 0);
+  /* ============================================
+     PADMA RIVER — Primary interactive color
+     ============================================ */
+  --padma: #1B7A8A;         /* Primary CTA, links, active states */
+  --padma-hover: #156A79;   /* Hover state */
+  --padma-deep: #0E4F5C;    /* Pressed/active */
+  --padma-light: #C5E8EE;   /* Hover backgrounds, selected borders */
+  --padma-soft: #E8F5F7;    /* Softest tint */
+  
+  /* ============================================
+     JAMDANI GOLD — Brand accent, premium
+     ============================================ */
+  --gold: #C8902A;          /* Brand accent, premium labels */
+  --gold-hover: #A87520;    /* Hover on gold elements */
+  --gold-light: #F5DFA0;    /* Premium badge backgrounds */
+  --gold-soft: #FBF3DC;     /* Softest gold tint */
+  
+  /* ============================================
+     SHURKHI VERMILLION — Sale/Urgency ONLY ⚠️
+     ============================================ */
+  --shurkhi: #C13524;       /* Sale/urgency badges, error states */
+  --shurkhi-hover: #A32B1C; /* Hover on shurkhi elements */
+  --shurkhi-light: #F5C1BA; /* Sale badge backgrounds */
+  --shurkhi-soft: #FBE9E7;  /* Error/warning backgrounds */
+  
+  /* ============================================
+     SUPPORTING COLORS
+     ============================================ */
+  --success: #006A4E;       /* Bangladesh flag green — success only */
+  --terracotta: #B8440E;    /* Warm accent, handcraft labels */
+  --jute: #8B6533;          /* Shadow tinting, decorative borders */
+  --kantha-indigo: #6B3FA0; /* Decorative-only, gradients */
+  --border-default: #DDD0BA; /* Warm jute-tone border */
+  
+  /* ============================================
+     SHADOW SYSTEM — Warm jute-brown shadows
+     Where Stripe uses blue-tech shadows, Tana uses warm organic shadows
+     ============================================ */
+  --shadow-jute: rgba(139, 90, 43, 0.18);
+  --shadow-ink: rgba(26, 16, 64, 0.10);
+  --shadow-l0: none;
+  --shadow-l1: rgba(60, 40, 10, 0.05) 0px 2px 6px;
+  --shadow-l2: rgba(139, 90, 43, 0.12) 0px 6px 20px -4px,
+               rgba(26, 16, 64, 0.07) 0px 2px 6px -2px;
+  --shadow-l3: rgba(139, 90, 43, 0.18) 0px 30px 50px -20px,
+               rgba(26, 16, 64, 0.10) 0px 8px 20px -8px;
+  --shadow-l4: rgba(80, 45, 10, 0.22) 0px 14px 24px -10px,
+               rgba(26, 16, 64, 0.12) 0px 6px 14px -6px;
+  --shadow-product: rgba(139, 90, 43, 0.18) 0px 8px 24px -8px,
+                    rgba(26, 16, 64, 0.10) 0px 4px 12px -4px;
+  --focus-ring: 0 0 0 3px rgba(27, 122, 138, 0.35);
+  
+  /* ============================================
+     shadcn Compatibility Layer — Mapped to Tana tokens
+     ============================================ */
+  --background: var(--muslin);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--padma);
+  --primary-foreground: #ffffff;
+  --secondary: var(--muslin-warm);
+  --secondary-foreground: var(--ink-mid);
+  --muted: var(--muslin-warm);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--gold);
+  --accent-foreground: #ffffff;
+  --destructive: var(--shurkhi);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--padma);
+  
+  /* Chart colors — Tana palette */
+  --chart-1: var(--padma);
+  --chart-2: var(--gold);
+  --chart-3: var(--terracotta);
+  --chart-4: var(--kantha-indigo);
+  --chart-5: var(--shurkhi);
+  
+  /* Sidebar — Tana styled */
+  --sidebar: var(--muslin);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--padma);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--muslin-warm);
+  --sidebar-accent-foreground: var(--ink-mid);
+  --sidebar-border: var(--border-default);
+  --sidebar-ring: var(--padma);
+  
+  /* Success/Warning — Bangladesh cultural */
+  --success-foreground: #ffffff;
+  --warning: var(--gold);
+  --warning-foreground: #ffffff;
+  --baki: var(--ink-mid);
+  --baki-foreground: #ffffff;
+  --joma: var(--padma);
+  --joma-foreground: #ffffff;
+}
 
-  --chart-1: oklch(0.55 0.17 160);
-  --chart-2: oklch(0.78 0.16 75);
-  --chart-3: oklch(0.55 0.22 25);
-  --chart-4: oklch(0.6 0.15 250);
-  --chart-5: oklch(0.7 0.12 320);
-  --sidebar: oklch(0.97 0.005 155);
-  --sidebar-foreground: oklch(0.15 0.02 160);
-  --sidebar-primary: oklch(0.55 0.17 160);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.94 0.02 160);
-  --sidebar-accent-foreground: oklch(0.25 0.04 160);
-  --sidebar-border: oklch(0.9 0.015 160);
-  --sidebar-ring: oklch(0.55 0.17 160);
+.dark {
+  /* Dark mode — Inverted muslin warmth */
+  --muslin: #1A1040;
+  --muslin-warm: #2D2158;
+  --muslin-deep: #3D3068;
+  --ink: #FAF7F2;
+  --ink-mid: #E8E4DC;
+  --ink-soft: #C8C4BC;
+  --border-default: #3D3068;
+  
+  --background: var(--muslin);
+  --foreground: var(--ink);
+  --card: var(--muslin-warm);
+  --card-foreground: var(--ink);
+  --popover: var(--muslin-warm);
+  --popover-foreground: var(--ink);
+  --border: var(--border-default);
+  --input: var(--border-default);
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
+  
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-ui);
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+  
+  /* Display typography — Noto Serif Bengali weight 400 as signature */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  
+  h1 {
+    font-size: 56px;
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+  }
+  
+  h2 {
+    font-size: 42px;
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+  }
+  
+  h3 {
+    font-size: 32px;
+    line-height: 1.18;
+    letter-spacing: -0.5px;
+  }
+  
+  h4 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+  
+  p {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.60;
+    color: var(--ink-mid);
+  }
+  
+  /* Bengali numerals for prices */
+  .taka-numerals {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* ============================================
+     BUTTONS — Tana Style
+     ============================================ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  
+  /* Primary — Padma River */
+  .btn-primary {
+    background-color: var(--padma);
+    color: #ffffff;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--padma-hover);
+  }
+  
+  /* Gold — Jamdani */
+  .btn-gold {
+    background-color: var(--gold);
+    color: #ffffff;
+  }
+  
+  .btn-gold:hover {
+    background-color: var(--gold-hover);
+  }
+  
+  /* Shurkhi — Sale/Urgency ONLY */
+  .btn-shurkhi {
+    background-color: var(--shurkhi);
+    color: #ffffff;
+  }
+  
+  .btn-shurkhi:hover {
+    background-color: var(--shurkhi-hover);
+  }
+  
+  /* Ghost */
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--padma);
+  }
+  
+  .btn-ghost:hover {
+    background-color: var(--padma-soft);
+  }
+  
+  /* Outline Ink */
+  .btn-outline {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-default);
+  }
+  
+  .btn-outline:hover {
+    background-color: var(--muslin-warm);
+  }
+  
+  /* Sizes */
+  .btn-sm {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+  
+  .btn-lg {
+    padding: 13px 28px;
+    font-size: 16px;
+  }
+  
+  /* ============================================
+     BADGES — Tana Style
+     ============================================ */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+  }
+  
+  .badge-success {
+    background-color: rgba(0, 106, 78, 0.12);
+    color: var(--success);
+    border-color: rgba(0, 106, 78, 0.25);
+  }
+  
+  .badge-gold {
+    background-color: var(--gold-soft);
+    color: var(--gold-hover);
+    border-color: var(--gold-light);
+  }
+  
+  .badge-shurkhi {
+    background-color: var(--shurkhi-soft);
+    color: var(--shurkhi-hover);
+    border-color: var(--shurkhi-light);
+  }
+  
+  .badge-padma {
+    background-color: var(--padma-soft);
+    color: var(--padma-deep);
+    border-color: var(--padma-light);
+  }
+  
+  .badge-neutral {
+    background-color: var(--muslin-warm);
+    color: var(--ink-soft);
+    border-color: var(--border-default);
+  }
+  
+  .badge-ink {
+    background-color: var(--ink);
+    color: var(--muslin);
+    border-color: var(--ink);
+  }
+  
+  /* ============================================
+     CARDS — Tana Style
+     ============================================ */
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    box-shadow: 
+      var(--shadow-jute) 0px 8px 24px -8px,
+      var(--shadow-ink) 0px 4px 12px -4px;
+  }
+  
+  .card-muslin {
+    background: var(--muslin-warm);
+  }
+  
+  .card-ink {
+    background: var(--ink);
+    color: var(--muslin);
+  }
+  
+  .card-ink h1,
+  .card-ink h2,
+  .card-ink h3,
+  .card-ink h4,
+  .card-ink p {
+    color: var(--muslin);
+  }
+  
+  .card-padma {
+    background: var(--padma);
+    color: #ffffff;
+  }
+  
+  .card-padma h1,
+  .card-padma h2,
+  .card-padma h3,
+  .card-padma h4,
+  .card-padma p {
+    color: #ffffff;
+  }
+  
+  .card-elevated {
+    box-shadow: var(--shadow-l3);
+  }
+  
+  /* ============================================
+     INPUT FIELDS — Tana Style
+     ============================================ */
+  .input-field {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    color: var(--ink);
+    background: #ffffff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  
+  .input-field:focus {
+    outline: none;
+    border-color: var(--padma);
+    box-shadow: var(--focus-ring);
+  }
+  
+  .input-field::placeholder {
+    color: var(--ink-soft);
+  }
+  
+  /* ============================================
+     NAVIGATION — Tana Style
+     ============================================ */
+  .nav-demo {
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-default);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-6);
+  }
+  
+  .nav-link {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    text-decoration: none;
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--radius-sm);
+    transition: all 0.15s ease;
+  }
+  
+  .nav-link:hover {
+    background-color: var(--muslin-warm);
+    color: var(--ink);
+  }
+  
+  .nav-link.active {
+    background-color: var(--padma-soft);
+    color: var(--padma);
+  }
+  
+  /* Brand Mark */
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  /* ============================================
+     PATTERNS & MOTIFS — Cultural Textures
+     ============================================ */
+  
+  /* Jamdani Lattice — Hero/Featured ONLY */
+  .jamdani-bg {
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(200, 144, 42, 0.09) 14px, rgba(200, 144, 42, 0.09) 15px),
+      repeating-linear-gradient(-45deg, transparent, transparent 14px, rgba(200, 144, 42, 0.09) 14px, rgba(200, 144, 42, 0.09) 15px);
+  }
+  
+  /* Nakshi Dot Grid — Informational panels ONLY */
+  .nakshi-dot-bg {
+    background-image: radial-gradient(circle, rgba(27, 122, 138, 0.14) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  
+  /* Rickshaw Grid — Sale/Promotional ONLY */
+  .rickshaw-strip {
+    background: var(--shurkhi);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(193, 53, 36, 0.07) 15px, rgba(193, 53, 36, 0.07) 16px),
+      repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(193, 53, 36, 0.07) 15px, rgba(193, 53, 36, 0.07) 16px);
+  }
+  
+  /* ============================================
+     ORNAMENTAL DIVIDERS
+     ============================================ */
+  .ds-divider-ornate {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin: var(--sp-8) 0;
+    color: var(--gold);
+  }
+  
+  .ds-divider-ornate::before,
+  .ds-divider-ornate::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--gold);
+  }
+  
+  /* ============================================
+     PRODUCT CARD STRUCTURE
+     ============================================ */
+  .product-card {
+    background: #ffffff;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  
+  .product-card:hover {
+    box-shadow: var(--shadow-product);
+    transform: translateY(-2px);
+  }
+  
+  .product-img {
+    aspect-ratio: 1 / 1;
+    background: var(--muslin-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+  
+  .product-img-jamdani {
+    background: var(--muslin-warm);
+    position: relative;
+  }
+  
+  .product-body {
+    padding: var(--sp-4);
+  }
+  
+  .product-category {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--sp-2);
+  }
+  
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: var(--sp-1);
+  }
+  
+  .product-desc {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: var(--sp-4);
+  }
+  
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+  
+  .product-price {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .product-price span {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  
+  /* ============================================
+     TYPOGRAPHY UTILITIES
+     ============================================ */
+  .ds-title-hero {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+  }
+  
+  .ds-title-xl {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+  }
+  
+  .ds-title-lg {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.5px;
+  }
+  
+  .ds-title-md {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+  
+  .ds-heading {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  
+  .ds-body-lg {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+  
+  .ds-body {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.60;
+  }
+  
+  .ds-body-sm {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  
+  .ds-caption {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  
+  .ds-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.0;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  
+  /* Bilingual label format */
+  .bilingual-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .bilingual-label .bangla {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  
+  .bilingual-label .latin {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
   }
 }
 
@@ -131,7 +735,14 @@
     min-height: 48px;
     min-width: 48px;
   }
+  
   .safe-bottom {
     padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+  }
+  
+  /* Focus visible for accessibility */
+  .focus-tana:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
   }
 }
